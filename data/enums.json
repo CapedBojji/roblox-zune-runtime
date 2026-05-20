@@ -1,0 +1,79 @@
+{
+  "KeyCode": {
+    "Unknown": 0, "Backspace": 8, "Tab": 9, "Clear": 12, "Return": 13,
+    "LeftShift": 304, "RightShift": 303,
+    "LeftControl": 306, "RightControl": 305,
+    "LeftAlt": 308, "RightAlt": 307,
+    "Pause": 19, "Escape": 27, "Space": 32,
+    "Quote": 39, "Comma": 44, "Minus": 45, "Period": 46, "Slash": 47,
+    "Zero": 48, "One": 49, "Two": 50, "Three": 51, "Four": 52,
+    "Five": 53, "Six": 54, "Seven": 55, "Eight": 56, "Nine": 57,
+    "Semicolon": 59, "Equals": 61,
+    "A": 97, "B": 98, "C": 99, "D": 100, "E": 101, "F": 102, "G": 103,
+    "H": 104, "I": 105, "J": 106, "K": 107, "L": 108, "M": 109, "N": 110,
+    "O": 111, "P": 112, "Q": 113, "R": 114, "S": 115, "T": 116, "U": 117,
+    "V": 118, "W": 119, "X": 120, "Y": 121, "Z": 122,
+    "LeftBracket": 91, "Backslash": 92, "RightBracket": 93,
+    "Up": 273, "Down": 274, "Right": 275, "Left": 276,
+    "Delete": 127, "Home": 278, "End": 279, "PageUp": 280, "PageDown": 281,
+    "F1": 282, "F2": 283, "F3": 284, "F4": 285, "F5": 286, "F6": 287,
+    "F7": 288, "F8": 289, "F9": 290, "F10": 291, "F11": 292, "F12": 293
+  },
+  "UserInputType": {
+    "MouseButton1": 0, "MouseButton2": 1, "MouseButton3": 2,
+    "MouseWheel": 3, "MouseMovement": 4,
+    "Touch": 7, "Keyboard": 8, "Focus": 9,
+    "Accelerometer": 10, "Gyro": 11,
+    "Gamepad1": 12, "Gamepad2": 13, "Gamepad3": 14, "Gamepad4": 15,
+    "TextInput": 16, "InputMethod": 17, "None": 18
+  },
+  "UserInputState": {
+    "Begin": 0, "Change": 1, "End": 2, "Cancel": 3, "None": 4
+  },
+  "Material": {
+    "Plastic": 256, "SmoothPlastic": 272, "Neon": 288, "Wood": 512,
+    "WoodPlanks": 528, "Marble": 784, "Slate": 800, "Concrete": 816,
+    "CorrodedMetal": 1040, "DiamondPlate": 1056, "Foil": 1072,
+    "Metal": 1088, "Grass": 1280, "Sand": 1296, "Fabric": 1312,
+    "Pebble": 1328, "Brick": 880, "Cobblestone": 880,
+    "Granite": 832, "Ice": 1536, "Glass": 1568, "Air": 1792,
+    "Water": 2048
+  },
+  "NormalId": {
+    "Right": 0, "Top": 1, "Back": 2, "Left": 3, "Bottom": 4, "Front": 5
+  },
+  "EasingStyle": {
+    "Linear": 0, "Sine": 1, "Back": 2, "Quad": 3, "Quart": 4, "Quint": 5,
+    "Bounce": 6, "Elastic": 7, "Exponential": 8, "Circular": 9, "Cubic": 10
+  },
+  "EasingDirection": {
+    "In": 0, "Out": 1, "InOut": 2
+  },
+  "RaycastFilterType": {
+    "Include": 0, "Exclude": 1
+  },
+  "ContextActionResult": {
+    "Pass": 0, "Sink": 1
+  },
+  "MouseBehavior": {
+    "Default": 0, "LockCenter": 1, "LockCurrentPosition": 2
+  },
+  "FillDirection": {
+    "Horizontal": 0, "Vertical": 1
+  },
+  "HorizontalAlignment": {
+    "Left": 0, "Center": 1, "Right": 2
+  },
+  "VerticalAlignment": {
+    "Top": 0, "Center": 1, "Bottom": 2
+  },
+  "PartType": {
+    "Ball": 0, "Block": 1, "Cylinder": 2, "Wedge": 3, "CornerWedge": 4
+  },
+  "SignalBehavior": {
+    "Default": 0, "Immediate": 1, "Deferred": 2, "AncestryDeferred": 3
+  },
+  "ZIndexBehavior": {
+    "Global": 0, "Sibling": 1
+  }
+}
