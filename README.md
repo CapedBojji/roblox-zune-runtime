@@ -11,8 +11,8 @@ The goal is to let you unit-test Roblox game logic (signals, instances, data typ
 | 1 | `RBXScriptSignal` — connect, fire, deferred dispatch | ✅ done |
 | 2 | `Instance` hierarchy — parent/child, `FindFirstChild`, lifecycle events | ✅ done |
 | 3 | DataTypes (`Vector3`, `CFrame`, `Color3`, `UDim2`, `Rect`, …) + `Enum` | ✅ done |
-| 4 | `game` global + service registry | 🔜 next |
-| 5–13 | RunService, Players, Workspace, Physics, Networking, Input, test harness, hooks | ⏳ pending |
+| 4 | `game` global + service registry | ✅ done |
+| 5–13 | RunService, Players, Workspace, Physics, Networking, Input, test harness, hooks | ✅ done |
 
 See [ROADMAP.md](ROADMAP.md) for the full phase plan and links to per-phase design docs.
 
@@ -30,8 +30,8 @@ mise install          # installs zune 0.5.6 (pinned in .mise.toml)
 # smoke test
 mise x -- zune run main.luau
 
-# run all tests
-mise x -- zune test tests/
+# run all tests + examples
+bash scripts/test.sh
 ```
 
 ## Project layout
@@ -42,6 +42,11 @@ src/
   instance.luau        # Instance base class
   class_registry.luau  # class-name → constructor map
   enums.luau           # Enum global built from data/enums.json
+  game.luau            # DataModel singleton + service lookup
+  scheduler.luau       # manual frame stepping
+  test.luau            # mock harness
+  services/            # RunService, Workspace, Players, storage/input/etc.
+  classes/             # Part/Camera/Player/GUI/network class registration
   datatypes/           # Vector3, CFrame, Color3, UDim2, Rect, …
 tests/
   phase-01/            # Signal acceptance tests
@@ -51,6 +56,8 @@ data/
   enums.json           # Static Roblox enum dump
 docs/
   phase-NN-*.md        # Per-phase design docs
+examples/
+  *.luau               # runnable runtime examples
 ```
 
 ## Design decisions

@@ -14,4 +14,5 @@ return {
     NumberSequence = require("./datatypes/number_sequence"),
     ColorSequence = require("./datatypes/color_sequence"),
     CFrame = require("./datatypes/cframe"),
+    TweenInfo = require("./datatypes/tween_info"),
 }

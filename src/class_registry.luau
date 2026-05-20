@@ -15,6 +15,7 @@ export type ClassDef = {
     parent: string?,
     abstract: boolean,
     defaults: { [string]: any },
+    init: ((any) -> ())?,
 }
 
 local Registry = {}
@@ -34,6 +35,7 @@ function Registry.register(def: ClassDef)
         parent = def.parent,
         abstract = def.abstract == true,
         defaults = def.defaults or {},
+        init = def.init,
     }
 end
 

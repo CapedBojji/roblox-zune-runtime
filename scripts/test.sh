@@ -11,4 +11,10 @@ for f in tests/**/*_test.luau; do
         fail=1
     fi
 done
+for f in examples/*.luau; do
+    echo "--- $f"
+    if ! mise x -- zune run "$f"; then
+        fail=1
+    fi
+done
 exit "$fail"

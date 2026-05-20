@@ -473,6 +473,13 @@ local InstanceMT = {}
 
 function InstanceMT.__index(self, key)
     -- Methods take precedence over child-name lookup (Roblox behaviour).
+    local extraMethods = rawget(self, "_extraMethods")
+    if extraMethods then
+        local m = extraMethods[key]
+        if m then
+            return m
+        end
+    end
     local m = methods[key]
     if m then
         return m
@@ -485,7 +492,16 @@ function InstanceMT.__index(self, key)
     if LIFECYCLE_SIGNALS[key] then
         return getSignal(self, key)
     end
+    local sigs = rawget(self, "_signals")
+    local existingSignal = sigs[key]
+    if existingSignal then
+        return existingSignal
+    end
     -- Property storage.
+    local getters = rawget(self, "_getters")
+    if getters and getters[key] then
+        return getters[key](self)
+    end
     local props = rawget(self, "_props")
     local v = props[key]
     if v ~= nil then
@@ -514,6 +530,7 @@ function InstanceMT.__newindex(self, key, value)
     local props = rawget(self, "_props")
     -- Allow set if it's a universal writable prop or already exists as a class default.
     local allowed = UNIVERSAL_WRITABLE[key] or props[key] ~= nil
+        or (rawget(self, "_writable") and rawget(self, "_writable")[key])
         or Registry.mergedDefaults(rawget(self, "_class").name)[key] ~= nil
     if not allowed then
         error(`{key} is not a valid member of {rawget(self, "_class").name}`, 2)
@@ -522,7 +539,12 @@ function InstanceMT.__newindex(self, key, value)
     if old == value then
         return
     end
-    props[key] = value
+    local setters = rawget(self, "_setters")
+    if setters and setters[key] then
+        setters[key](self, value)
+    else
+        props[key] = value
+    end
     firePropertyChanged(self, key)
 end
 
@@ -532,11 +554,11 @@ end
 
 -- ---- Constructor -----------------------------------------------------------
 
-function Instance.new(className: string, parent: any?): any
+local function construct(className: string, parent: any?, allowAbstract: boolean): any
     if not Registry.has(className) then
         error(`Unable to create an Instance of type "{className}"`, 2)
     end
-    if not Registry.isConstructible(className) then
+    if not allowAbstract and not Registry.isConstructible(className) then
         error(`Unable to create an Instance of type "{className}"`, 2)
     end
     local props: { [string]: any } = {
@@ -556,13 +578,29 @@ function Instance.new(className: string, parent: any?): any
         _propSignals = {},
         _attrs = {},
         _attrSignals = {},
+        _writable = {},
+        _getters = {},
+        _setters = {},
+        _extraMethods = nil,
         _destroyed = false,
         _parentLocked = false,
     }, InstanceMT)
+    local def = Registry.get(className)
+    if def and (def :: any).init then
+        (def :: any).init(self)
+    end
     if parent then
         (self :: any).Parent = parent
     end
     return self
+end
+
+function Instance.new(className: string, parent: any?): any
+    return construct(className, parent, false)
+end
+
+function Instance._create(className: string, parent: any?): any
+    return construct(className, parent, true)
 end
 
 Instance._methods = methods -- exposed for subclasses (later phases) to compose
